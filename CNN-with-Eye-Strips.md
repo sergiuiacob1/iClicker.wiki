@@ -18,9 +18,7 @@
     <p align="center">
       <img src="https://github.com/sergiuiacob1/iClicker/blob/master/report/images/eye_strip_extended_gray.png" />
     </p>
-
-
-
+6. Label each image with an array like `[0, 0, 1, 0]` corresponding to the corners: upper-left, upper-right, lower-left, lower-right. A value of `1` means that that's where the user was looking.
 
 Code:
 ```python
@@ -56,3 +54,26 @@ def extract_eye_strip(cv2_image):
         return cv2_image[start[1]:end[1], start[0]:end[0]]
     return None
 ```
+
+# Training the CNN
+
+This is what the CNN architecture looks like:
+```python
+model = Sequential()
+model.add(Conv2D(16, kernel_size=(3, 3),
+                    input_shape=input_shape))
+model.add(MaxPooling2D(pool_size=(2, 2)))
+model.add(ReLU())
+model.add(Conv2D(32, kernel_size=(3, 3)))
+model.add(MaxPooling2D(pool_size=(2, 2)))
+model.add(ReLU())
+model.add(Flatten())
+model.add(Dense(128, activation='relu'))
+model.add(Dense(4, activation='softmax'))
+# optimizer user
+opt = Adam()
+```
+
+Results after 500 epochs: accuracy of `0.2685`, categorical crossentropy loss: 11.7908.
+The accuracy **did not** improve from epoch to epoch. The CNN didn't learn at all.
+
