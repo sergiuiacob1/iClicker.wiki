@@ -4,7 +4,7 @@
     <p align="center">
       <img src="https://github.com/sergiuiacob1/iClicker/blob/master/report/images/eye_strip_original.png" />
     </p>
-2. I then `dlib`'s face detector to detect the face in each image. If no face was detected, the image was discarded.
+2. I then used `dlib`'s face detector to detect the face in each image. If no face was detected, the image was discarded.
 3. Using `dlib`, I detected where the eyes are and I extracted the "strip" that contains both eyes:
     <p align="center">
       <img src="https://github.com/sergiuiacob1/iClicker/blob/master/report/images/eye_strip.png" />
@@ -14,7 +14,7 @@
       <img src="https://github.com/sergiuiacob1/iClicker/blob/master/report/images/eye_strip_extended.png" />
     </p>
     On average, these images were 143 pixels by 28 pixels. I need all of them to have the same size, so I resized all of them to (143, 28) pixels.
-5. Finally, I saved these as gray images:
+5. Finally, I saved these as gray images, normalised, with values between [0, 1]:
     <p align="center">
       <img src="https://github.com/sergiuiacob1/iClicker/blob/master/report/images/eye_strip_extended_gray.png" />
     </p>
