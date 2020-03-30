@@ -74,6 +74,9 @@ model.add(Dense(4, activation='softmax'))
 opt = Adam()
 ```
 
+# Results
 Results after 500 epochs: accuracy of `0.2685`, categorical crossentropy loss: 11.7908.
 The accuracy **did not** improve from epoch to epoch. The CNN didn't learn at all.
 
+### UPDATE
+The above happened due to a bug. The data wasn't normalised and the CNN was trying to learn on values between `[0, 255]`. After fixing the normalization, the accuracy on a 2x2 grid is `100%`, with a categorical crossentropy loss of `1.6098e-05` after `100` epochs, with the same architecture.
