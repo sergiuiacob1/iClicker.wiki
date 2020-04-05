@@ -69,10 +69,41 @@ I wanted to see how the results would look if I'd use all the data, not just the
 
 ## Results
 
-| 4 | MLP on thresholded eyes, each eye 60x30 pixels. Only used corner data. | 3 | 2736 | 300 | Adam | 0.001 | 32 | [[https://github.com/sergiuiacob1/iClicker/blob/master/report/images/graphs/model_4.png]] | [[https://github.com/sergiuiacob1/iClicker/blob/master/report/images/gifs/mlp_3_merged_thresholded_eyes_30_60_all_data.gif]] |
+| Experiment number | Experiment description | Grid size | Dataset size | Epochs | Optimizer | Learning rate | Batch size | Evolution graph | Predicting |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| 4 | MLP on thresholded eyes, each eye 60x30 pixels. Used all data. | 3 | 2736 | 300 | Adam | 0.001 | 32 | [[https://github.com/sergiuiacob1/iClicker/blob/master/report/images/graphs/model_4.png]] | [[https://github.com/sergiuiacob1/iClicker/blob/master/report/images/gifs/mlp_3_merged_thresholded_eyes_30_60_all_data.gif]] |
 
 ## Commentary on results
 
-The results from experiment `4` aren't very promising. First of all, from a point on, the test loss starts increasing (therefor the test accuracy decreases). Also, we can see signs of overfit by looking at the graph. When using this model to predict where the user is looking, the results aren't good. It sometimes correctly predicts the cell number `7`, but that's about it.
+The results from experiment `4` aren't very promising. First of all, from a point on, the test loss starts increasing significantly (therefore the test accuracy decreases). Also, we can see signs of overfit by looking at the graph. When using this model to predict where the user is looking, the results aren't good. It sometimes correctly predicts the cell number `7`, but that's about it.
 
 I didn't make the experiment for a grid of 4x4 because I expected the results to be horrendous.
+
+# Second architecture
+
+Looking at experiment `4`, I wanted to reduce the overfitting, so I introduced L2 regularizing:
+```python
+model = Sequential([
+        Dense(100, input_shape=(n,), kernel_initializer='glorot_uniform',
+              kernel_regularizer=regularizers.l2(0.01)),
+        Dropout(0.5),
+        ReLU(),
+        Dense(128, kernel_initializer='glorot_uniform',
+              kernel_regularizer=regularizers.l2(0.01)),
+        Dropout(0.5),
+        ReLU(),
+        Dense(64, kernel_initializer='glorot_uniform',
+              kernel_regularizer=regularizers.l2(0.01)),
+        ReLU(),
+        Dense(Config.grid_size * Config.grid_size, activation='softmax')
+])
+```
+
+## Results
+| Experiment number | Experiment description | Grid size | Dataset size | Epochs | Optimizer | Learning rate | Batch size | Evolution graph | Predicting |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| 5 | MLP on thresholded eyes, each eye 60x30 pixels. Used all data. | 3 | 2736 | 300 | Adam | 0.001 | 32 | [[https://github.com/sergiuiacob1/iClicker/blob/master/report/images/graphs/model_5.png]] | [[https://github.com/sergiuiacob1/iClicker/blob/master/report/images/gifs/mlp_3_merged_thresholded_eyes_30_60_all_data_regularized.gif]] |
+| 6 | MLP on thresholded eyes, each eye 60x30 pixels. Used all data. | 4 | 2736 | 300 | Adam | 0.001 | 32 | [[https://github.com/sergiuiacob1/iClicker/blob/master/report/images/graphs/model_6.png]] | [[https://github.com/sergiuiacob1/iClicker/blob/master/report/images/gifs/mlp_4_merged_thresholded_eyes_30_60_all_data_regularized.gif]] |
+
+## Commentary on results
+For experiments `5` and `6`, we can indeed see that we reduced a bit the overfit, by looking at the graphs. The accuracies are worse when using regularizers, but, surprisingly, when using the models to predict, they are able to discern better when I'm looking.
