@@ -52,3 +52,4 @@ Each eye was resized to `60px` by `30px` then they were merged horizontally, for
 | 7 | CNN on extracted faces, each face is 200x200 pixels. Only used corner data. | 2 | 2184 | 50 | Adam | 0.001 | 32 | [[https://github.com/sergiuiacob1/iClicker/blob/master/report/images/graphs/model_7.png]] | [[https://github.com/sergiuiacob1/iClicker/blob/master/report/images/gifs/cnn_2_extracted_faces_corner_data.gif]] |
 
 ## Commentary on results
+The model from experiment `7` did actually pretty good. When looking at the monitor at the right angle, it can predict fairly well where I'm looking. The test & train accuracies are also pretty good.
