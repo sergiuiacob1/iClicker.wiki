@@ -53,9 +53,12 @@ Each eye was resized to `60px` by `30px` then they were merged horizontally, for
 | Experiment number | Experiment description | Grid size | Dataset size | Epochs | Optimizer | Batch size | Evolution graph | Predicting |
 | :-----------------: | :----------------------: | :---------: | :------------: | :------: | :---------: | :----------: | :---------------: | :----------: |
 | 1 | MLP on thresholded eyes, each eye 60x30 pixels. Only used corner data. | 2 | 2730 | 300 | Adam | 32 | [[https://github.com/sergiuiacob1/iClicker/blob/master/report/images/graphs/model_1.png]] | [[https://github.com/sergiuiacob1/iClicker/blob/master/report/images/gifs/mlp_2_merged_thresholded_eyes_30_60.gif]] |
-| 2 | MLP on thresholded eyes, each eye 60x30 pixels. Only used corner data. | 3 | 1247 | 300 | Adam | 32 | [[https://github.com/sergiuiacob1/iClicker/blob/master/report/images/graphs/model_1.png]] | [[https://github.com/sergiuiacob1/iClicker/blob/master/report/images/gifs/mlp_2_merged_thresholded_eyes_30_60.gif]] |
+| 2 | MLP on thresholded eyes, each eye 60x30 pixels. Only used corner data. | 3 | 1247 | 300 | Adam | 32 | [[https://github.com/sergiuiacob1/iClicker/blob/master/report/images/graphs/model_2.png]] | [[https://github.com/sergiuiacob1/iClicker/blob/master/report/images/gifs/mlp_3_merged_thresholded_eyes_30_60.gif]] |
+| 3 | MLP on thresholded eyes, each eye 60x30 pixels. Only used corner data. | 4 | 711 | 300 | Adam | 32 | [[https://github.com/sergiuiacob1/iClicker/blob/master/report/images/graphs/model_3.png]] | [[https://github.com/sergiuiacob1/iClicker/blob/master/report/images/gifs/mlp_4_merged_thresholded_eyes_30_60.gif]] |
 
 ## Commentary on results
 For the experiment number `1`, we can clearly see that when I open my eye more, the network is able to predict more accurately the cell in which I'm looking.
 
 Trying to predict with the model from experiment number '2' isn't great. When I'm looking at the top-left part of the screen, it will predict cell number `0` or `1`, and when I'm looking on the bottom right part, it predicts cell `5` or `8`, but overall it is not usable.
+
+Finally, on a 4x4 grid, things are unstable, again. I only managed to get the network to correctly predict when I'm looking at cell number `7` or `11`.
