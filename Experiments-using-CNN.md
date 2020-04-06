@@ -191,8 +191,31 @@ model.add(Dense(Config.grid_size * Config.grid_size, activation='softmax'))
 | Experiment number | Experiment description | Grid size | Dataset size | Epochs | Optimizer | Learning rate | Batch size | Evolution graph | Predicting |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | 19 | CNN architecture 4 | 3 | 2736 | 50 | Adam | 0.001 | 32 | [[https://github.com/sergiuiacob1/iClicker/blob/master/report/images/graphs/model_19.png]] | [[https://github.com/sergiuiacob1/iClicker/blob/master/report/images/gifs/cnn_3_eye_strips_architecture_4.gif]] |
-| 19 | CNN architecture 4 | 4 | 2736 | 50 | Adam | 0.001 | 32 | [[https://github.com/sergiuiacob1/iClicker/blob/master/report/images/graphs/model_20.png]] | [[https://github.com/sergiuiacob1/iClicker/blob/master/report/images/gifs/cnn_4_eye_strips_architecture_4.gif]] |
+| 20 | CNN architecture 4 | 4 | 2736 | 50 | Adam | 0.001 | 32 | [[https://github.com/sergiuiacob1/iClicker/blob/master/report/images/graphs/model_20.png]] | [[https://github.com/sergiuiacob1/iClicker/blob/master/report/images/gifs/cnn_4_eye_strips_architecture_4.gif]] |
 
 Experiment `19`: once again, increasing the number of filters helped. This time, the model predicted when I was looking at the corners (although not as precise as the previous models), but it was also able to predict when I was looking at cell `3`, a cell between two corners, and that's the first time the CNN managed to do this.
 
 Experiment `20`: I tried this architecture on a grid of 4x4. It only worked to predict the corners and nothing else.
+
+# Experiment cnn_architecture_5
+
+I brought back the second layer of convolution, but this time I put 32 filters for the first and 64 for the second.
+
+```python
+model = Sequential()
+model.add(Conv2D(32, kernel_size=(3, 3),
+                    input_shape=input_shape))
+model.add(MaxPooling2D(pool_size=(2, 2)))
+model.add(ReLU())
+model.add(Conv2D(64, kernel_size=(3, 3)))
+model.add(MaxPooling2D(pool_size=(2, 2)))
+model.add(ReLU())
+model.add(Flatten())
+model.add(Dense(128, activation='relu'))
+model.add(Dense(Config.grid_size * Config.grid_size, activation='softmax'))
+```
+
+| Experiment number | Experiment description | Grid size | Dataset size | Epochs | Optimizer | Learning rate | Batch size | Evolution graph | Predicting |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| 21 | CNN architecture 5 | 3 | 2736 | 50 | Adam | 0.001 | 32 | [[https://github.com/sergiuiacob1/iClicker/blob/master/report/images/graphs/model_21.png]] | [[https://github.com/sergiuiacob1/iClicker/blob/master/report/images/gifs/cnn_3_eye_strips_architecture_5.gif]] |
+
