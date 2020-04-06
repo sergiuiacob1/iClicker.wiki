@@ -110,3 +110,11 @@ Experiments `13` and `14`, however, aren't usable. They have good losses and acc
 Now let's see if the same CNN architecture can do better on eye strips when using all data. Will repeat experiments `13` and `14` but including all data, not just "corner" data.
 
 ## Results
+| Experiment number | Experiment description | Grid size | Dataset size | Epochs | Optimizer | Learning rate | Batch size | Evolution graph | Predicting |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| 15 | CNN on eye strip. Used all data. | 3 | 2736 | 50 | Adam | 0.001 | 32 | [[https://github.com/sergiuiacob1/iClicker/blob/master/report/images/graphs/model_15.png]] | [[https://github.com/sergiuiacob1/iClicker/blob/master/report/images/gifs/cnn_3_eye_strips_all_data.gif]] |
+| 16 | CNN on eye strip. Used all data. | 4 | 2736 | 50 | Adam | 0.001 | 32 | [[https://github.com/sergiuiacob1/iClicker/blob/master/report/images/graphs/model_16.png]] | [[https://github.com/sergiuiacob1/iClicker/blob/master/report/images/gifs/cnn_4_eye_strips_all_data.gif]] |
+
+
+## Commentary on results
+Experiments `15` and `16`: this time, when the CNN was trained on all of the data, it did great. Losses are low, accuracies are high and it predicted perfectly the corners where I was looking. However, even though I trained the network to predict all cells, it would always say that I'm looking at one of the corners, even when I was looking in the center, for example. The model trained on the 4x4 grid did manage to predict when I was looking at cell `7` too, though. Nevertheless, a big difference, which leads me to think that it did better because the network was trained on more data. Therefore, the **variety** and **size** of the dataset are **extremely important**.
