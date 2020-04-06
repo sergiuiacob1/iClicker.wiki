@@ -220,3 +220,27 @@ model.add(Dense(Config.grid_size * Config.grid_size, activation='softmax'))
 | 21 | CNN architecture 5 | 3 | 2736 | 50 | Adam | 0.001 | 32 | [[https://github.com/sergiuiacob1/iClicker/blob/master/report/images/graphs/model_21.png]] | [[https://github.com/sergiuiacob1/iClicker/blob/master/report/images/gifs/cnn_3_eye_strips_architecture_5.gif]] |
 
 Experiment `21`: This was similar to the results from experiment `18`. When I'd look at cell `2`, it would say I'm looking at cell `5`, even if I'm not tilting my head backwards – but it's working ok for the other corners.
+
+# Experiment cnn_architecture_6
+
+I now doubled the number of filters for each convolution layer, hoping that it would help the network.
+
+```python
+model = Sequential()
+model.add(Conv2D(64, kernel_size=(3, 3),
+                    input_shape=input_shape))
+model.add(MaxPooling2D(pool_size=(2, 2)))
+model.add(ReLU())
+model.add(Conv2D(128, kernel_size=(3, 3)))
+model.add(MaxPooling2D(pool_size=(2, 2)))
+model.add(ReLU())
+model.add(Flatten())
+model.add(Dense(128, activation='relu'))
+model.add(Dense(Config.grid_size * Config.grid_size, activation='softmax'))
+```
+
+| Experiment number | Experiment description | Grid size | Dataset size | Epochs | Optimizer | Learning rate | Batch size | Evolution graph | Predicting |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| 22 | CNN architecture 6 | 3 | 2736 | 50 | Adam | 0.001 | 32 | [[https://github.com/sergiuiacob1/iClicker/blob/master/report/images/graphs/model_22.png]] | [[https://github.com/sergiuiacob1/iClicker/blob/master/report/images/gifs/cnn_3_eye_strips_architecture_6.gif]] |
+
+Experiment `22`: This is when I noticed something interesting. The corners worked fine. But when I was looking between any 2 corners, the network would still choose in most of the cases a corner. HOWEVER, it would have a difficult time doing so. It wasn't sure which corner to pick when I was looking in the middle, which is a good sign. It looks like doubling the number of filters helped in some way.
