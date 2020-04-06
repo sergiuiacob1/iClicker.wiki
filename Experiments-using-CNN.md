@@ -45,7 +45,6 @@ Each image was then labeled with a cell number, corresponding to which cell the 
 
 ## Results
 Please note that for the following results, data sets were split into 80% train data and 20% test data.
-Each eye was resized to `60px` by `30px` then they were merged horizontally, forming a `120px` by `30px` black and white image.
 
 | Experiment number | Experiment description | Grid size | Dataset size | Epochs | Optimizer | Learning rate | Batch size | Evolution graph | Predicting |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -59,3 +58,19 @@ The model from experiment `7` did actually pretty good. When looking at the moni
 Experiments `8` and `9` also had impressive train and test accuracies (over 95%) and low losses. However, they are unusable for predicting.
 
 I think there might be a strong need to diversify the data, because all of the images I used to train the network were taken in the same conditions.
+
+## Experiment using all data
+
+Up next, I want to see if there's a difference if I train the network on the whole data, not just the images for the corner cells.
+
+## Results
+Please note that for the following results, data sets were split into 80% train data and 20% test data.
+| Experiment number | Experiment description | Grid size | Dataset size | Epochs | Optimizer | Learning rate | Batch size | Evolution graph | Predicting |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| 10 | CNN on extracted faces, each face is 200x200 pixels. Used all data. | 3 | 2736 | 50 | Adam | 0.001 | 32 | [[https://github.com/sergiuiacob1/iClicker/blob/master/report/images/graphs/model_10.png]] | [[https://github.com/sergiuiacob1/iClicker/blob/master/report/images/gifs/cnn_3_extracted_faces_all_data.gif]] |
+| 10 | CNN on extracted faces, each face is 200x200 pixels. Used all data. | 4 | 2736 | 50 | Adam | 0.001 | 32 | [[https://github.com/sergiuiacob1/iClicker/blob/master/report/images/graphs/model_11.png]] | [[https://github.com/sergiuiacob1/iClicker/blob/master/report/images/gifs/cnn_4_extracted_faces_all_data.gif]] |
+
+## Commentary on results
+
+Experiment `10` and `11` were very similar and a bit more successful. Scores are good, although there's a sign of slight overfit (the test loss is higher then the train loss). When testing the models "out in the wild", they're able to predict where I'm looking for some areas. It seems like it is sensitive to head movements as well, meaning it doesn't rely only on the eyes when analyzing the face. It's important to notice that this model seemed to do **better** when it was trained on the whole dataset, not just on the "corner" data.
+
