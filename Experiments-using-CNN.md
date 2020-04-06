@@ -244,3 +244,7 @@ model.add(Dense(Config.grid_size * Config.grid_size, activation='softmax'))
 | 22 | CNN architecture 6 | 3 | 2736 | 50 | Adam | 0.001 | 32 | [[https://github.com/sergiuiacob1/iClicker/blob/master/report/images/graphs/model_22.png]] | [[https://github.com/sergiuiacob1/iClicker/blob/master/report/images/gifs/cnn_3_eye_strips_architecture_6.gif]] |
 
 Experiment `22`: This is when I noticed something interesting. The corners worked fine. But when I was looking between any 2 corners, the network would still choose in most of the cases a corner. HOWEVER, it would have a difficult time doing so. It wasn't sure which corner to pick when I was looking in the middle, which is a good sign. It looks like doubling the number of filters helped in some way.
+
+# Another break to sum it up
+
+It looks like increasing the number of convolution filters helps the network predict better. I also think that if I were to train it with more data (and more diverse), it would do much better. Also, if the final objective would be to predict the cells, I think it would be better to choose the images at which the user was looking close to the center of that cell (conclusion drawn from experiment `21`).
