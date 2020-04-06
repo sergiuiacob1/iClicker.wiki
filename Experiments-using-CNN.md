@@ -191,5 +191,8 @@ model.add(Dense(Config.grid_size * Config.grid_size, activation='softmax'))
 | Experiment number | Experiment description | Grid size | Dataset size | Epochs | Optimizer | Learning rate | Batch size | Evolution graph | Predicting |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | 19 | CNN architecture 4 | 3 | 2736 | 50 | Adam | 0.001 | 32 | [[https://github.com/sergiuiacob1/iClicker/blob/master/report/images/graphs/model_19.png]] | [[https://github.com/sergiuiacob1/iClicker/blob/master/report/images/gifs/cnn_3_eye_strips_architecture_4.gif]] |
+| 19 | CNN architecture 4 | 4 | 2736 | 50 | Adam | 0.001 | 32 | [[https://github.com/sergiuiacob1/iClicker/blob/master/report/images/graphs/model_20.png]] | [[https://github.com/sergiuiacob1/iClicker/blob/master/report/images/gifs/cnn_4_eye_strips_architecture_4.gif]] |
 
 Experiment `19`: once again, increasing the number of filters helped. This time, the model predicted when I was looking at the corners (although not as precise as the previous models), but it was also able to predict when I was looking at cell `3`, a cell between two corners, and that's the first time the CNN managed to do this.
+
+Experiment `20`: I tried this architecture on a grid of 4x4. It only worked to predict the corners and nothing else.
