@@ -219,3 +219,4 @@ model.add(Dense(Config.grid_size * Config.grid_size, activation='softmax'))
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | 21 | CNN architecture 5 | 3 | 2736 | 50 | Adam | 0.001 | 32 | [[https://github.com/sergiuiacob1/iClicker/blob/master/report/images/graphs/model_21.png]] | [[https://github.com/sergiuiacob1/iClicker/blob/master/report/images/gifs/cnn_3_eye_strips_architecture_5.gif]] |
 
+Experiment `21`: This was similar to the results from experiment `18`. When I'd look at cell `2`, it would say I'm looking at cell `5`, even if I'm not tilting my head backwards – but it's working ok for the other corners.
