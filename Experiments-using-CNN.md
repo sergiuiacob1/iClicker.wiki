@@ -68,9 +68,45 @@ Please note that for the following results, data sets were split into 80% train 
 | Experiment number | Experiment description | Grid size | Dataset size | Epochs | Optimizer | Learning rate | Batch size | Evolution graph | Predicting |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | 10 | CNN on extracted faces, each face is 200x200 pixels. Used all data. | 3 | 2736 | 50 | Adam | 0.001 | 32 | [[https://github.com/sergiuiacob1/iClicker/blob/master/report/images/graphs/model_10.png]] | [[https://github.com/sergiuiacob1/iClicker/blob/master/report/images/gifs/cnn_3_extracted_faces_all_data.gif]] |
-| 10 | CNN on extracted faces, each face is 200x200 pixels. Used all data. | 4 | 2736 | 50 | Adam | 0.001 | 32 | [[https://github.com/sergiuiacob1/iClicker/blob/master/report/images/graphs/model_11.png]] | [[https://github.com/sergiuiacob1/iClicker/blob/master/report/images/gifs/cnn_4_extracted_faces_all_data.gif]] |
+| 11 | CNN on extracted faces, each face is 200x200 pixels. Used all data. | 4 | 2736 | 50 | Adam | 0.001 | 32 | [[https://github.com/sergiuiacob1/iClicker/blob/master/report/images/graphs/model_11.png]] | [[https://github.com/sergiuiacob1/iClicker/blob/master/report/images/gifs/cnn_4_extracted_faces_all_data.gif]] |
 
 ## Commentary on results
 
 Experiment `10` and `11` were very similar and a bit more successful. Scores are good, although there's a sign of slight overfit (the test loss is higher then the train loss). When testing the models "out in the wild", they're able to predict where I'm looking for some areas. It seems like it is sensitive to head movements as well, meaning it doesn't rely only on the eyes when analyzing the face. It's important to notice that this model seemed to do **better** when it was trained on the whole dataset, not just on the "corner" data.
 
+
+
+# Using eye strips as training data
+
+For the following experiments, I used "eye strips". I extracted the eyes, took the a rectangular region that contained both of them, expanded the box a little bit to catch more detail, then converted the image to grayscale and normalized it.
+
+Each image was resized to `143px` by `28px` because that was the average size of each extracted strip (they have variable sizes depending on how close I sit to the webcam).
+
+<img src="https://github.com/sergiuiacob1/iClicker/blob/master/report/images/extract_eye_strip_process.png" width="250"/>
+
+Each image was then labeled with a cell number, corresponding to which cell the user was looking on the given grid. We will try to predict that cell number.
+
+## Experiment using corner data
+
+**!!Important!!** For these tests, I only chose data that was close to the corners. That is, I only chose the images that correspond to the corner cells.
+
+## Results
+Please note that for the following results, data sets were split into 80% train data and 20% test data.
+
+| Experiment number | Experiment description | Grid size | Dataset size | Epochs | Optimizer | Learning rate | Batch size | Evolution graph | Predicting |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| 12 | CNN on eye strip. Only used corner data. | 2 | 2730 | 50 | Adam | 0.001 | 32 | [[https://github.com/sergiuiacob1/iClicker/blob/master/report/images/graphs/model_12.png]] | [[https://github.com/sergiuiacob1/iClicker/blob/master/report/images/gifs/cnn_2_eye_strips_corner_data.gif]] |
+| 13 | CNN on eye strip. Only used corner data. | 3 | 1247 | 50 | Adam | 0.001 | 32 | [[https://github.com/sergiuiacob1/iClicker/blob/master/report/images/graphs/model_13.png]] | [[https://github.com/sergiuiacob1/iClicker/blob/master/report/images/gifs/cnn_3_eye_strips_corner_data.gif]] |
+| 14 | CNN on eye strip. Only used corner data. | 4 | 711 | 50 | Adam | 0.001 | 32 | [[https://github.com/sergiuiacob1/iClicker/blob/master/report/images/graphs/model_14.png]] | [[https://github.com/sergiuiacob1/iClicker/blob/master/report/images/gifs/cnn_4_eye_strips_corner_data.gif]] |
+
+
+## Commentary on results
+Experiment `12` was great, best one so far. It can predict at which cell I'm looking with no problems, even when I'm further away from the camera.
+
+Experiments `13` and `14`, however, aren't usable. They have good losses and accuracies, but they can't predict where I'm looking.
+
+## Experiment using all data
+
+Now let's see if the same CNN architecture can do better on eye strips when using all data. Will repeat experiments `13` and `14` but including all data, not just "corner" data.
+
+## Results
