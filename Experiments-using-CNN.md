@@ -248,3 +248,36 @@ Experiment `22`: This is when I noticed something interesting. The corners worke
 # Another break to sum it up
 
 It looks like increasing the number of convolution filters helps the network predict better. I also think that if I were to train it with more data (and more diverse), it would do much better. Also, if the final objective would be to predict the cells, I think it would be better to choose the images at which the user was looking close to the center of that cell (conclusion drawn from experiment `21`).
+
+
+
+
+# Switching predictions to regression
+
+After experiment `22`, I thought it would be a good idea to try to predict where exactly the user is looking (coordinates `x` and `y` on the screen), then predict the grid cell based on those coordinates.
+
+# First CNN architecture for regression
+
+I kept the same architecture as in experiment `22`, but I changed the last layer for regression. I am now predicting 2 values: coordinates `x` and `y`.
+
+```python
+model = Sequential()
+model.add(Conv2D(64, kernel_size=(3, 3),
+                    input_shape=input_shape))
+model.add(MaxPooling2D(pool_size=(2, 2)))
+model.add(ReLU())
+model.add(Conv2D(128, kernel_size=(3, 3)))
+model.add(MaxPooling2D(pool_size=(2, 2)))
+model.add(ReLU())
+model.add(Flatten())
+model.add(Dense(128, activation='relu'))
+model.add(Dense(2, activation='linear'))
+```
+
+| Experiment number | Experiment description | Grid size | Dataset size | Epochs | Optimizer | Learning rate | Batch size | Evolution graph | Predicting |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| 23 | CNN architecture 6, regression. | 3 | 2736 | 50 | Adam | 0.001 | 32 | [[https://github.com/sergiuiacob1/iClicker/blob/master/report/images/graphs/model_23.png]] | [[https://github.com/sergiuiacob1/iClicker/blob/master/report/images/gifs/cnn_3_eye_strips_architecture_6_regression.gif]] |
+
+Experiment `23`: At first, the predictions were chaotic. But I found out that I can find a "sweet spot" and, if I raise the laptop camera at the height of my eyes, I can actually predict much better each cell! This is the best result so far out of all the experiments.
+
+
