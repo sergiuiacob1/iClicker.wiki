@@ -124,3 +124,33 @@ Experiments `15` and `16`: this time, when the CNN was trained on all of the dat
 From the experiments done with the MLP and the CNN, so far I have concluded that the CNN does best in combination with the "eye strips". On each grid size (2x2, 3x3 and 4x4), it managed to predict the corners perfectly, even when I was distancing myself from the camera or tilting my head a little bit.
 
 I'll continue on making some more experiments with CNN + eye strips and see how it does when I'm changing the architecture of the network.
+
+# Tweaking the CNN (data = eye strips)
+
+For the following experiments, I trained the CNN with all the images I had, split in 80% train data, 20% validation data.
+
+## Experiment cnn_architecture_2
+
+First, let's try to remove the second convolution layer:
+
+```python
+model = Sequential()
+model.add(Conv2D(16, kernel_size=(3, 3),
+                    input_shape=input_shape))
+model.add(MaxPooling2D(pool_size=(2, 2)))
+model.add(ReLU())
+# model.add(Conv2D(32, kernel_size=(3, 3))) - removed
+# model.add(MaxPooling2D(pool_size=(2, 2))) - removed
+# model.add(ReLU()) - removed
+model.add(Flatten())
+model.add(Dense(128, activation='relu'))
+model.add(Dense(Config.grid_size * Config.grid_size, activation='softmax'))
+```
+
+| Experiment number | Experiment description | Grid size | Dataset size | Epochs | Optimizer | Learning rate | Batch size | Evolution graph | Predicting |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| 17 | CNN architecture 2 | 3 | 2736 | 50 | Adam | 0.001 | 32 | [[https://github.com/sergiuiacob1/iClicker/blob/master/report/images/graphs/model_17.png]] | [[https://github.com/sergiuiacob1/iClicker/blob/master/report/images/gifs/cnn_3_eye_strips_architecture_2.gif]] |
+
+This can't really predict the cell `2`, for some reason, compared to experiment `15`, which could. It sometimes says I'm looking at `1` when I'm looking at `12`.
+
+Let's try to increase the number of convolution filters:
