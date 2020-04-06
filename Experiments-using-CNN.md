@@ -151,6 +151,6 @@ model.add(Dense(Config.grid_size * Config.grid_size, activation='softmax'))
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | 17 | CNN architecture 2 | 3 | 2736 | 50 | Adam | 0.001 | 32 | [[https://github.com/sergiuiacob1/iClicker/blob/master/report/images/graphs/model_17.png]] | [[https://github.com/sergiuiacob1/iClicker/blob/master/report/images/gifs/cnn_3_eye_strips_architecture_2.gif]] |
 
-This can't really predict the cell `2`, for some reason, compared to experiment `15`, which could. It sometimes says I'm looking at `1` when I'm looking at `12`.
+This can't really predict the cell `2`, for some reason, compared to experiment `15`, which could. It sometimes says I'm looking at `1` when I'm looking at `2`.
 
 Let's try to increase the number of convolution filters:
