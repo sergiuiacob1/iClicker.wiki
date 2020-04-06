@@ -169,9 +169,9 @@ model.add(Dense(Config.grid_size * Config.grid_size, activation='softmax'))
 
 | Experiment number | Experiment description | Grid size | Dataset size | Epochs | Optimizer | Learning rate | Batch size | Evolution graph | Predicting |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| 18 | CNN architecture 2 | 3 | 2736 | 50 | Adam | 0.001 | 32 | [[https://github.com/sergiuiacob1/iClicker/blob/master/report/images/graphs/model_18.png]] | [[https://github.com/sergiuiacob1/iClicker/blob/master/report/images/gifs/cnn_3_eye_strips_architecture_3.gif]] |
+| 18 | CNN architecture 3 | 3 | 2736 | 50 | Adam | 0.001 | 32 | [[https://github.com/sergiuiacob1/iClicker/blob/master/report/images/graphs/model_18.png]] | [[https://github.com/sergiuiacob1/iClicker/blob/master/report/images/gifs/cnn_3_eye_strips_architecture_3.gif]] |
 
-Experiment `18`: Increasing the number of filters helped the model to now be able to predict when I'm looking the at the cell `2` as well now. However, it still has some issues and sometimes says that I'm looking at `5` or `8` when I'm looking at `2`. So far, **it is not** better then when I had 2 convolution layers.
+Experiment `18`: Increasing the number of filters helped the model to now be able to predict when I'm looking the at the cell `2` as well now. However, it still has some issues and sometimes says that I'm looking at `5` or `8` when I'm looking at `2`, but that's only when I tilt my head backwards.
 
 # Experiment cnn_architecture_4
 
@@ -190,4 +190,6 @@ model.add(Dense(Config.grid_size * Config.grid_size, activation='softmax'))
 
 | Experiment number | Experiment description | Grid size | Dataset size | Epochs | Optimizer | Learning rate | Batch size | Evolution graph | Predicting |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| 19 | CNN architecture 2 | 3 | 2736 | 50 | Adam | 0.001 | 32 | [[https://github.com/sergiuiacob1/iClicker/blob/master/report/images/graphs/model_19.png]] | [[https://github.com/sergiuiacob1/iClicker/blob/master/report/images/gifs/cnn_3_eye_strips_architecture_4.gif]] |
+| 19 | CNN architecture 4 | 3 | 2736 | 50 | Adam | 0.001 | 32 | [[https://github.com/sergiuiacob1/iClicker/blob/master/report/images/graphs/model_19.png]] | [[https://github.com/sergiuiacob1/iClicker/blob/master/report/images/gifs/cnn_3_eye_strips_architecture_4.gif]] |
+
+Experiment `19`: once again, increasing the number of filters helped. This time, the model predicted when I was looking at the corners (although not as precise as the previous models), but it was also able to predict when I was looking at cell `3`, a cell between two corners, and that's the first time the CNN managed to do this.
