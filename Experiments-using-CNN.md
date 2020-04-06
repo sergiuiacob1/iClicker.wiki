@@ -258,7 +258,7 @@ After experiment `22`, I thought it would be a good idea to try to predict where
 
 # First CNN architecture for regression
 
-I kept the same architecture as in experiment `22`, but I changed the last layer for regression. I am now predicting 2 values: coordinates `x` and `y`.
+I kept the same architecture as in experiment `22`, but I changed the last layer for regression. I am now predicting 2 values: coordinates `x` and `y`. I'm also evaluating the model by using MSE now.
 
 ```python
 model = Sequential()
