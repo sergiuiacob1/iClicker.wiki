@@ -50,6 +50,12 @@ Each eye was resized to `60px` by `30px` then they were merged horizontally, for
 | Experiment number | Experiment description | Grid size | Dataset size | Epochs | Optimizer | Learning rate | Batch size | Evolution graph | Predicting |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | 7 | CNN on extracted faces, each face is 200x200 pixels. Only used corner data. | 2 | 2184 | 50 | Adam | 0.001 | 32 | [[https://github.com/sergiuiacob1/iClicker/blob/master/report/images/graphs/model_7.png]] | [[https://github.com/sergiuiacob1/iClicker/blob/master/report/images/gifs/cnn_2_extracted_faces_corner_data.gif]] |
+| 8 | CNN on extracted faces, each face is 200x200 pixels. Only used corner data. | 3 | 1247 | 50 | Adam | 0.001 | 32 | [[https://github.com/sergiuiacob1/iClicker/blob/master/report/images/graphs/model_8.png]] | [[https://github.com/sergiuiacob1/iClicker/blob/master/report/images/gifs/cnn_3_extracted_faces_corner_data.gif]] |
+| 9 | CNN on extracted faces, each face is 200x200 pixels. Only used corner data. | 3 | 711 | 50 | Adam | 0.001 | 32 | [[https://github.com/sergiuiacob1/iClicker/blob/master/report/images/graphs/model_9.png]] | [[https://github.com/sergiuiacob1/iClicker/blob/master/report/images/gifs/cnn_4_extracted_faces_corner_data.gif]] |
 
 ## Commentary on results
 The model from experiment `7` did actually pretty good. When looking at the monitor at the right angle, it can predict fairly well where I'm looking. The test & train accuracies are also pretty good.
+
+Experiments `8` and `9` also had impressive train and test accuracies (over 95%) and low losses. However, they are unusable for predicting.
+
+I think there might be a strong need to diversify the data, because all of the images I used to train the network were taken in the same conditions.
