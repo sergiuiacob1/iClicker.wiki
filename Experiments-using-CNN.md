@@ -118,3 +118,9 @@ Now let's see if the same CNN architecture can do better on eye strips when usin
 
 ## Commentary on results
 Experiments `15` and `16`: this time, when the CNN was trained on all of the data, it did great. Losses are low, accuracies are high and it predicted perfectly the corners where I was looking. However, even though I trained the network to predict all cells, it would always say that I'm looking at one of the corners, even when I was looking in the center, for example. The model trained on the 4x4 grid did manage to predict when I was looking at cell `7` too, though. Nevertheless, a big difference, which leads me to think that it did better because the network was trained on more data. Therefore, the **variety** and **size** of the dataset are **extremely important**.
+
+# A break to sum it up
+
+From the experiments done with the MLP and the CNN, so far I have concluded that the CNN does best in combination with the "eye strips". On each grid size (2x2, 3x3 and 4x4), it managed to predict the corners perfectly, even when I was distancing myself from the camera or tilting my head a little bit.
+
+I'll continue on making some more experiments with CNN + eye strips and see how it does when I'm changing the architecture of the network.
