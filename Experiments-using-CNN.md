@@ -153,4 +153,41 @@ model.add(Dense(Config.grid_size * Config.grid_size, activation='softmax'))
 
 This can't really predict the cell `2`, for some reason, compared to experiment `15`, which could. It sometimes says I'm looking at `1` when I'm looking at `2`.
 
-Let's try to increase the number of convolution filters:
+## Experiment cnn_architecture_3
+
+Let's try to increase the number of convolution filters from `16` to `32`:
+```python
+model = Sequential()
+model.add(Conv2D(32, kernel_size=(3, 3),
+                    input_shape=input_shape))
+model.add(MaxPooling2D(pool_size=(2, 2)))
+model.add(ReLU())
+model.add(Flatten())
+model.add(Dense(128, activation='relu'))
+model.add(Dense(Config.grid_size * Config.grid_size, activation='softmax'))
+```
+
+| Experiment number | Experiment description | Grid size | Dataset size | Epochs | Optimizer | Learning rate | Batch size | Evolution graph | Predicting |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| 18 | CNN architecture 2 | 3 | 2736 | 50 | Adam | 0.001 | 32 | [[https://github.com/sergiuiacob1/iClicker/blob/master/report/images/graphs/model_18.png]] | [[https://github.com/sergiuiacob1/iClicker/blob/master/report/images/gifs/cnn_3_eye_strips_architecture_3.gif]] |
+
+Experiment `18`: Increasing the number of filters helped the model to now be able to predict when I'm looking the at the cell `2` as well now. However, it still has some issues and sometimes says that I'm looking at `5` or `8` when I'm looking at `2`. So far, **it is not** better then when I had 2 convolution layers.
+
+# Experiment cnn_architecture_4
+
+Further, I want to see what happens if I double the number of filters, from `32` to `64`, with just one layer:
+
+```python
+model = Sequential()
+model.add(Conv2D(64, kernel_size=(3, 3),
+                    input_shape=input_shape))
+model.add(MaxPooling2D(pool_size=(2, 2)))
+model.add(ReLU())
+model.add(Flatten())
+model.add(Dense(128, activation='relu'))
+model.add(Dense(Config.grid_size * Config.grid_size, activation='softmax'))
+```
+
+| Experiment number | Experiment description | Grid size | Dataset size | Epochs | Optimizer | Learning rate | Batch size | Evolution graph | Predicting |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| 19 | CNN architecture 2 | 3 | 2736 | 50 | Adam | 0.001 | 32 | [[https://github.com/sergiuiacob1/iClicker/blob/master/report/images/graphs/model_19.png]] | [[https://github.com/sergiuiacob1/iClicker/blob/master/report/images/gifs/cnn_3_eye_strips_architecture_4.gif]] |
