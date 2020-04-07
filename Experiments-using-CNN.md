@@ -277,7 +277,10 @@ model.add(Dense(2, activation='linear'))
 | Experiment number | Experiment description | Grid size | Dataset size | Epochs | Optimizer | Learning rate | Batch size | Evolution graph | Predicting |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | 23 | CNN architecture 6, regression. | 3 | 2736 | 50 | Adam | 0.001 | 32 | [[https://github.com/sergiuiacob1/iClicker/blob/master/report/images/graphs/model_23.png]] | [[https://github.com/sergiuiacob1/iClicker/blob/master/report/images/gifs/cnn_3_eye_strips_architecture_6_regression.gif]] |
+| 24 | CNN architecture 6, regression. Adam with decay. | 3 | 2736 | 100 | Adam, decay=0.0001 | 0.01 | 32 | [[https://github.com/sergiuiacob1/iClicker/blob/master/report/images/graphs/model_23.png]] | [[https://github.com/sergiuiacob1/iClicker/blob/master/report/images/gifs/cnn_3_eye_strips_architecture_6_regression.gif]] |
+| 25 | CNN architecture 6, regression. Adam with decay. | 3 | 2736 | 100 | Adam, decay=0.0001  | 0.01 | 32 | [[https://github.com/sergiuiacob1/iClicker/blob/master/report/images/graphs/model_23.png]] | [[https://github.com/sergiuiacob1/iClicker/blob/master/report/images/gifs/cnn_3_eye_strips_architecture_6_regression.gif]] |
 
 Experiment `23`: At first, the predictions were chaotic. But I found out that I can find a "sweet spot" and, if I raise the laptop camera at the height of my eyes, I can actually predict much better each cell! This is the best result so far out of all the experiments.
 
+Experiments `24` and `25`: I wanted to train this architecture better, so I trainer the network for 100 epochs. I started with a higher learning rate and added a decay, to slowly decrease it overtime, so the network would start learning more "subtle" differences. Learning rate update rule: `lr = initial_lr * (1 / (1 + decay * iteration))`. When holding the computer at the right angle and at the right height (compared to the eyes), it can predict where I'm looking, a little bit better than the rest of the models.
 
