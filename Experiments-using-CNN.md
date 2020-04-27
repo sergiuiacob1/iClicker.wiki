@@ -277,8 +277,8 @@ model.add(Dense(2, activation='linear'))
 | Experiment number | Experiment description | Grid size | Dataset size | Epochs | Optimizer | Learning rate | Batch size | Evolution graph | Predicting |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | 23 | CNN architecture 6, regression. | 3 | 2736 | 50 | Adam | 0.001 | 32 | [[https://github.com/sergiuiacob1/iClicker/blob/master/report/images/graphs/model_23.png]] | [[https://github.com/sergiuiacob1/iClicker/blob/master/report/images/gifs/cnn_3_eye_strips_architecture_6_regression.gif]] |
-| 24 | CNN architecture 6, regression. Adam with decay. | 3 | 2736 | 100 | Adam, decay=0.0001 | 0.01 | 32 | [[https://github.com/sergiuiacob1/iClicker/blob/master/report/images/graphs/model_23.png]] | [[https://github.com/sergiuiacob1/iClicker/blob/master/report/images/gifs/cnn_3_eye_strips_architecture_6_regression.gif]] |
-| 25 | CNN architecture 6, regression. Adam with decay. | 3 | 2736 | 100 | Adam, decay=0.0001  | 0.01 | 32 | [[https://github.com/sergiuiacob1/iClicker/blob/master/report/images/graphs/model_23.png]] | [[https://github.com/sergiuiacob1/iClicker/blob/master/report/images/gifs/cnn_3_eye_strips_architecture_6_regression.gif]] |
+| 24 | CNN architecture 6, regression. Adam with decay. | 3 | 2736 | 100 | Adam, decay=0.0001 | 0.001 | 32 | [[https://github.com/sergiuiacob1/iClicker/blob/master/report/images/graphs/model_24.png]] | [[https://github.com/sergiuiacob1/iClicker/blob/master/report/images/gifs/exp24.gif]] |
+| 25 | CNN architecture 6, regression. Adam with decay. | 3 | 2736 | 100 | Adam, decay=0.0001  | 0.01 | 32 | [[https://github.com/sergiuiacob1/iClicker/blob/master/report/images/graphs/model_25.png]] | [[https://github.com/sergiuiacob1/iClicker/blob/master/report/images/gifs/exp24.gif]] |
 
 Experiment `23`: At first, the predictions were chaotic. But I found out that I can find a "sweet spot" and, if I raise the laptop camera at the height of my eyes, I can actually predict much better each cell! This is the best result so far out of all the experiments.
 
