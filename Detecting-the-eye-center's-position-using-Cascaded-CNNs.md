@@ -93,3 +93,4 @@ class MyCNN(nn.Module):
 ```
 
 With this network architecture, I simply can't get the MSE loss below `0.15`. The networks learns to make all of the heatmaps black, to minimize the loss, without making white the part of the heatmap corresponding to the eye center.
+I also tried different learning rates, as well as an adaptive one (decreasing it as epochs pass), but the network simply won't learn anything else than making the whole picture black.
